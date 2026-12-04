@@ -5,8 +5,6 @@ catalog:
   vitest: 5.1.1
   vite-plus: 1.8.0
 overrides:
-  # GHSA-37g9-w4hg-h9qr: dts-plugin 2.9.4 pins ws 8.21.3.
-  "@module-federation/dts-plugin@2.9.4>ws": 8.23.1
   vite@*: "catalog:"
   vitest@*: "catalog:"
 peerDependencyRules:
