@@ -1,0 +1,251 @@
+.backdrop {
+  background: var(
+    --exit-screen-background,
+    linear-gradient(#b699ec0a 1px, transparent 1px) center / 72px 72px,
+    linear-gradient(90deg, #b699ec0a 1px, transparent 1px) center / 72px 72px,
+    radial-gradient(ellipse at 52% 37%, #22172f, transparent 70%),
+    #100e16
+  );
+}
+
+.screen {
+  composes: backdrop;
+  position: var(--exit-screen-position, fixed);
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.panel {
+  container: exit-screen / inline-size;
+  box-sizing: border-box;
+  width: min(1072px, calc(100vw - 32px));
+  max-block-size: var(--exit-screen-max-height, calc(100dvh - 32px));
+  overflow: auto;
+  border: 1px solid #353044;
+  border-radius: 24px;
+  background: #15121e;
+  color: #faf7ff;
+  color-scheme: dark;
+  box-shadow: 0 28px 90px #030207b3;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  text-align: start;
+}
+
+.card {
+  --status-color: #d0b7ff;
+  --status-background: #27203a;
+  --status-border: #49376a;
+  display: grid;
+  grid-template-columns: minmax(0, 1.025fr) minmax(0, 1fr);
+  min-block-size: 490px;
+  background: radial-gradient(ellipse at 8% 0%, #211930, transparent 66%), #15121e;
+}
+
+.card[data-tone="notice"] {
+  --status-color: #ffdaab;
+  --status-background: #34281f;
+  --status-border: #5a4633;
+}
+
+.card[data-tone="error"] {
+  --status-color: #ffc1d2;
+  --status-background: #362332;
+  --status-border: #62374c;
+}
+
+.content {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(24px, 5.2cqi, 56px);
+}
+
+.copy {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  margin: 0 0 19px;
+  padding: 5px 11px;
+  border: 1px solid var(--status-border);
+  border-radius: 999px;
+  background: var(--status-background);
+  color: var(--status-color);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+}
+
+.title {
+  margin: 0;
+  color: #faf7ff;
+  font-size: clamp(1.375rem, 2.8cqi, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.45;
+  white-space: pre-line;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+
+/* Keep katakana words intact if the browser cannot wrap Japanese by phrase. */
+@supports not (word-break: auto-phrase) {
+  .titleWord {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+}
+
+.message {
+  max-inline-size: 25em;
+  margin: 20px 0 0;
+  color: #c2b8ce;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.9;
+  white-space: pre-line;
+  line-break: strict;
+}
+
+.button {
+  display: inline-flex;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 27px;
+  margin-block-start: 32px;
+  padding: 12px 19px;
+  border: 1px solid #e4d0ff;
+  border-radius: 12px;
+  background: linear-gradient(112deg, #dfc5ff, #b994ff);
+  color: #1b112b;
+  box-shadow: 0 8px 24px #ac76ff32;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 750;
+  line-height: 1.4;
+  text-align: start;
+  overflow-wrap: anywhere;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.button:hover {
+  background: #e6d1ff;
+  box-shadow: 0 8px 28px #bd95ff52;
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:focus-visible {
+  outline: 2px solid #ecd8ff;
+  outline-offset: 4px;
+}
+
+.arrow {
+  position: relative;
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  align-items: center;
+}
+
+.arrow::before {
+  width: 14px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.arrow::after {
+  position: absolute;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  content: "";
+}
+
+.art {
+  position: relative;
+  min-inline-size: 0;
+  border-inline-start: 1px solid #c0a1ef24;
+  background:
+    linear-gradient(180deg, #1b102a18 20%, transparent 58%, #0e0a1799),
+    url("../../assets/exit-portal.webp") center 46% / cover no-repeat,
+    #211833;
+}
+
+.art::after {
+  position: absolute;
+  inset: 18px;
+  background:
+    linear-gradient(#e8d7ff91, #e8d7ff91) top left / 17px 1px,
+    linear-gradient(#e8d7ff91, #e8d7ff91) top left / 1px 17px,
+    linear-gradient(#e8d7ff91, #e8d7ff91) top right / 17px 1px,
+    linear-gradient(#e8d7ff91, #e8d7ff91) top right / 1px 17px,
+    linear-gradient(#e8d7ff91, #e8d7ff91) bottom left / 17px 1px,
+    linear-gradient(#e8d7ff91, #e8d7ff91) bottom left / 1px 17px,
+    linear-gradient(#e8d7ff91, #e8d7ff91) bottom right / 17px 1px,
+    linear-gradient(#e8d7ff91, #e8d7ff91) bottom right / 1px 17px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  content: "";
+}
+
+@container exit-screen (max-width: 680px) {
+  .card {
+    min-block-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .art {
+    order: -1;
+    block-size: clamp(160px, 62cqi, 320px);
+    border-block-end: 1px solid #c0a1ef24;
+    border-inline-start: 0;
+    background-position:
+      center,
+      center 20%;
+  }
+
+  .art::after {
+    inset: 12px;
+  }
+
+  .title {
+    font-size: clamp(1.375rem, 5.7cqi, 2rem);
+  }
+
+  .button {
+    width: 100%;
+    margin-block-start: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
