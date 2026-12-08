@@ -1,4 +1,4 @@
-# Portal Exit Screen
+# Dark Portal Exit Screen
 
 ![Access denied for a signed-in metatell user, with room administrator guidance and a button to return to the home page](./images/preview.webp)
 

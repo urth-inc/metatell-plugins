@@ -9,7 +9,7 @@ Replace the screen shown when a participant leaves a room or cannot enter.
 
 | Example | What it shows |
 | --- | --- |
-| [custom-exit-screen](./custom-exit-screen/README.md) | A dark portal-themed exit screen with Japanese messages for each exit reason. |
+| [dark-portal-exit-screen](./dark-portal-exit-screen/README.md) | A dark portal-themed exit screen with Japanese messages for each exit reason. |
 
 ## CustomOverlay
 

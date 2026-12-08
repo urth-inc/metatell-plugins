@@ -2,7 +2,7 @@ import { defineConfig, lazyPlugins } from "vite-plus";
 import react from "@vitejs/plugin-react";
 import { federation } from "@module-federation/vite";
 
-const versionId = process.env.VERSION_ID || "custom-exit-screen";
+const versionId = process.env.VERSION_ID || "dark-portal-exit-screen";
 
 const rawPublicPath = process.env.MF_PUBLIC_PATH || process.env.PUBLIC_PATH || "";
 const publicPath = rawPublicPath ? rawPublicPath.replace(/\/?$/, "/") : "auto";
