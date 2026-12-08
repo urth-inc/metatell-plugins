@@ -1,9 +1,9 @@
 import {
   NotAuthenticatedError,
   PluginApiClientNotFoundError,
-  getPluginApiToken
+  getPluginApiToken,
 } from "@urth/metatell-sdk/auth";
-import { getConfig } from "./config.js";
+import { getConfig } from "./config";
 
 const counterPath = "/api/metatell/counter";
 const DEFAULT_REQUEST_TIMEOUT_MS = 10_000;
@@ -19,7 +19,7 @@ export class ExternalApiRequestError extends Error {
   constructor(
     message: string,
     readonly status: number,
-    readonly responseText: string
+    readonly responseText: string,
   ) {
     super(message);
     this.name = "ExternalApiRequestError";
@@ -41,17 +41,17 @@ export async function fetchMetatellCounter(): Promise<MetatellCounterResponse> {
   const token = await getPluginApiToken(config.clientId);
   const response = await fetch(`${config.externalApiBaseUrl}${counterPath}`, {
     headers: {
-      Authorization: `Bearer ${token}`
+      Authorization: `Bearer ${token}`,
     },
     method: "GET",
-    signal: AbortSignal.timeout(DEFAULT_REQUEST_TIMEOUT_MS)
+    signal: AbortSignal.timeout(DEFAULT_REQUEST_TIMEOUT_MS),
   });
 
   if (!response.ok) {
     throw new ExternalApiRequestError(
       `External API request failed with status ${response.status}`,
       response.status,
-      await readBoundedResponseText(response)
+      await readBoundedResponseText(response),
     );
   }
 

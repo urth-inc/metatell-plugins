@@ -1,3 +1,1 @@
-import("./bootstrap.js");
-
-export {};
+export { CustomOverlay } from "./components/CustomOverlay";

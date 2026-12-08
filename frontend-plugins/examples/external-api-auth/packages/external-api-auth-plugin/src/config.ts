@@ -6,8 +6,8 @@ export type ExternalApiAuthPluginConfig = {
 const localExternalApiBaseUrl = "http://localhost:3000";
 const loopbackHostnames = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
 const buildTimeConfig: Partial<ExternalApiAuthPluginConfig> = {
-  clientId: process.env.METATELL_CLIENT_ID,
-  externalApiBaseUrl: process.env.METATELL_EXTERNAL_API_BASE_URL ?? localExternalApiBaseUrl
+  clientId: import.meta.env.METATELL_CLIENT_ID,
+  externalApiBaseUrl: import.meta.env.METATELL_EXTERNAL_API_BASE_URL || localExternalApiBaseUrl,
 };
 
 declare global {
@@ -15,10 +15,6 @@ declare global {
     | Partial<Pick<ExternalApiAuthPluginConfig, "clientId" | "externalApiBaseUrl">>
     | undefined;
 }
-
-declare const process: {
-  env: Partial<Record<"METATELL_CLIENT_ID" | "METATELL_EXTERNAL_API_BASE_URL", string | undefined>>;
-};
 
 export function normalizeUrl(value: string): string {
   return value.replace(/\/+$/, "");
@@ -50,20 +46,19 @@ export function getConfig(): ExternalApiAuthPluginConfig {
   const runtimeConfig = globalThis.__METATELL_EXTERNAL_API_AUTH_PLUGIN_CONFIG__;
   const clientId = getRequiredValue(
     runtimeConfig?.clientId ?? buildTimeConfig.clientId,
-    "METATELL_CLIENT_ID"
+    "METATELL_CLIENT_ID",
   );
-  const externalApiBaseUrl =
-    normalizeUrl(
-      getRequiredValue(
-        runtimeConfig?.externalApiBaseUrl ?? buildTimeConfig.externalApiBaseUrl,
-        "METATELL_EXTERNAL_API_BASE_URL"
-      )
-    );
+  const externalApiBaseUrl = normalizeUrl(
+    getRequiredValue(
+      runtimeConfig?.externalApiBaseUrl ?? buildTimeConfig.externalApiBaseUrl,
+      "METATELL_EXTERNAL_API_BASE_URL",
+    ),
+  );
 
   assertAllowedExternalApiBaseUrl(externalApiBaseUrl, "METATELL_EXTERNAL_API_BASE_URL");
 
   return {
     clientId,
-    externalApiBaseUrl
+    externalApiBaseUrl,
   };
 }
