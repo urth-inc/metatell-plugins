@@ -1,1 +1,1 @@
-export { CustomOverlay } from "./CustomOverlay.js";
+export { CustomOverlay } from "./CustomOverlay";

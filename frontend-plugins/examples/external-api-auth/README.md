@@ -52,7 +52,7 @@ It derives the separate JWKS URL as `${METATELL_ISSUER}/protocol/openid-connect/
 
 ## Commands
 
-Run commands from this directory.
+Use Node.js 24 or newer and pnpm 12.18.0. Run commands from this directory.
 
 ```bash
 pnpm install

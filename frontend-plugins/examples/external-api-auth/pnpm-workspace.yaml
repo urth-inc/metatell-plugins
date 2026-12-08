@@ -1,2 +1,17 @@
 packages:
   - "packages/*"
+
+allowBuilds:
+  "@parcel/watcher": false
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+overrides:
+  vite@*: "catalog:"
+  "@module-federation/dts-plugin>ws@<8.23.0": "8.23.1"
+  "env-cmd>cross-spawn@<7.1.1": "7.1.2"
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"

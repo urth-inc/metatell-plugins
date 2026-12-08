@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const { description, metatellPlugin, name: packageName, version } = require("../package.json");
 const dirname = path.dirname(fileURLToPath(import.meta.url));
-const versionId = process.argv[2];
+const versionId = process.env.VERSION_ID;
 
 if (!versionId) {
   throw new Error("VERSION_ID is required.");
@@ -18,7 +18,7 @@ const metadata = {
   version,
   description,
   type: "CustomOverlay",
-  versionId
+  versionId,
 };
 
 const directoryPath = path.resolve(dirname, "../dist");

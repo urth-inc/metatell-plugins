@@ -3,8 +3,8 @@ import React, { useCallback, useState } from "react";
 import {
   describeAuthError,
   fetchMetatellCounter,
-  type MetatellCounterResponse
-} from "../../apiClient.js";
+  type MetatellCounterResponse,
+} from "../../apiClient";
 import styles from "./CustomOverlay.module.scss";
 
 type RequestState = "idle" | "loading" | "success" | "error";
@@ -44,9 +44,7 @@ export function CustomOverlay(): JSX.Element {
         </div>
         <div className={styles.metric}>
           <span className={styles.label}>Subject</span>
-          <strong className={styles.value}>
-            {counter?.subject ?? "-"}
-          </strong>
+          <strong className={styles.value}>{counter?.subject ?? "-"}</strong>
         </div>
       </div>
 
